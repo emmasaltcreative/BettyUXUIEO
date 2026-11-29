@@ -146,6 +146,78 @@
       "last_confirmed": "2026-11-20",
       "status": "active",
       "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT."
+    },
+    {
+      "id": "r013",
+      "url": "https://writer.com/blog/geo-aeo-optimization/",
+      "title": "GEO, AEO and SEO in 2026: enterprise guide to AI visibility",
+      "publisher": "Writer",
+      "category": "AEO/GEO",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Reports Google's May 2026 generative-AI search guide says structured data is NOT required for AI Overviews/AI Mode, and that FAQ rich results were deprecated 2026-05-07. Also cites Trakkr: schema type does not predict citation volume. UNVERIFIED - developers.google.com blocked in the BETTY environment."
+    },
+    {
+      "id": "r014",
+      "url": "https://alhena.ai/blog/schema-markup-ai-search-ecommerce/",
+      "title": "Schema markup for AI search: 5 types + 8-point checklist",
+      "publisher": "Alhena",
+      "category": "AEO/GEO",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Cites SE Ranking: 65% of pages cited by Google AI Mode contain structured data. Correlation only, and directly conflicts with the Trakkr finding in r013. Hold both positions."
+    },
+    {
+      "id": "r015",
+      "url": "https://pseopro.ai/aeo/google-ai-mode-self-citation",
+      "title": "Google cites itself in AI Mode: 2026 brand playbook",
+      "publisher": "pSEOPro",
+      "category": "GEO",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Cites BrightEdge Aug 2026: google.com was 44.9% of AI Mode citations vs 9.9% in AI Overviews. Implication for us: AI Mode leans on Google's own surfaces, so Merchant Center accuracy outranks third-party page markup. Strengthens C-1."
+    },
+    {
+      "id": "r016",
+      "url": "https://studiomeyer.io/en/blog/core-web-vitals-2026",
+      "title": "Core Web Vitals 2026",
+      "publisher": "Studio Meyer",
+      "category": "UX/UI",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Thresholds unchanged into 2026: LCP <2.5s, INP <200ms, CLS <0.1 at the 75th percentile of field data; no new metric since INP replaced FID. Conflicting vendor claims of a March 2026 tightening (INP <150ms) could not be verified."
+    },
+    {
+      "id": "r017",
+      "url": "https://yournextlandingpage.com/blog/product-page-design",
+      "title": "Product page design: the DTC conversion teardown",
+      "publisher": "Your Next Landing Page",
+      "category": "UX/UI",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Sticky mobile add-to-cart is the most repeated mobile PDP win. We already have one (sticky-buy). Also claims ~73% of DTC PDP views are mobile and that 4%+ converters run 8-14 media assets per PDP - relevant to B-8, where we have 1-3."
+    },
+    {
+      "id": "r018",
+      "url": "https://www.siteimprove.com/blog/answer-engine-optimization-retail-ecommerce/",
+      "title": "AEO for retail and e-commerce: product recommendations, brand representation, revenue at risk",
+      "publisher": "Siteimprove",
+      "category": "AEO",
+      "reliability": "search-summary",
+      "first_used": "2026-11-29",
+      "last_confirmed": "2026-11-29",
+      "status": "active",
+      "takeaway": "Frames AEO risk as brand misrepresentation: engines answer about you from whatever is extractable. Supports the One-Fact Rule as the core defence rather than schema volume."
     }
   ]
 }

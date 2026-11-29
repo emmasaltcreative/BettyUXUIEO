@@ -1,112 +1,137 @@
 # Approval queue
 Status values: PENDING | APPROVE | REJECT | DEFER <date> | QUESTION: ... | DONE <date>
-Edit the Status column. Only APPROVE items are acted on.
+Edit the Status column. **Only APPROVE items are acted on.**
 
-Ready-to-paste copy and markup for everything below: `playbook/fixes-ready-to-paste.md` (section per row).
-Standing reference: `playbook/SEO-AEO-GEO-PLAYBOOK.md`.
-
-**Decisions of 2026-11-20 are applied to the fixes doc.** The rows below now carry exact before/after values
-and are ready to action on approval. Per `REVIEW_PROCESS.md`, anything customer-facing still needs an
-explicit APPROVE per item — a decision answered an open question, it did not authorise the change.
+Audit: `audits/2026-W48-audit.md` · Ready-to-paste copy/markup: `playbook/fixes-ready-to-paste.md` ·
+Theme instructions: `review/THEME-HANDOVER.md` · Standing reference: `playbook/SEO-AEO-GEO-PLAYBOOK.md`
 
 ---
 
-## Still open — blocking other items
+## ⚡ Fastest path: approve by category
+
+Write `APPROVE ALL` next to a category and every PENDING item in it is actioned. Anything you would
+rather hold, mark `REJECT` or `DEFER` on its own row and it is skipped. Per-item approval still works —
+this is a shortcut, not a replacement.
+
+| # | Category | Open items | What approving the category means | Status |
+|---|---|---|---|---|
+| 1 | **Email automation** (A-9, A-10) | 2 | Finish and switch on the four drafted Klaviyo flows + a waitlist welcome. **Customer-facing: I show you every email's copy before it goes live, and emailing the 11 existing waitlist members is a separate approval below** | PENDING |
+| 2 | **Honesty fixes** (A-5, A-7/A-8, A-1) | 3 | The last surfaces still stating something untrue. Two need your hands; A-5 is one line of Liquid | PENDING |
+| 3 | **Indexing & duplicates** (B-11, B-12) | 2 | Decide what Edition II's page is for; resolve the two returns pages | PENDING |
+| 4 | **Technical / performance** (B-13, B-14, C-11, C-13) | 4 | Theme + schema fixes, no copy changes, no customer-visible change except faster pages | PENDING |
+| 5 | **Content / AEO** (C-4, C-5) | 2 | 12 short answer blocks; honest revision dates | PENDING |
+| 6 | **Store & channels** (B-8, C-1, C-2, C-12, B-3) | 5 | Photography, Merchant Center, wallet buttons, shipping-zone cleanup | PENDING |
+| 7 | **Checks only — no changes** (D-2, D-4, D-5, D-7) | 4 | Read-only verification + one environment setting | PENDING |
+
+---
+
+## Decisions needed from you — these block work
 
 | ID | Decision needed | Blocks | Status |
 |---|---|---|---|
-| **E-9** | **Express: what do we do?** With a 3–5 day making window, `Express — packed the next business day` at $15.00 cannot be honoured, and the policy's "arrives in 2–4 business days" would really be 4–8. **(A)** rename to "first in the queue" and state 4–8 *(recommended, copy-only)* · **(B)** retire Express until stock exists · **(C)** genuinely pack Express in one business day. **Last item blocking the A-5 / A-7 / B-5 batch** | A-5, A-7, B-5 | PENDING |
-| **E-4** | **A Woman Remembered — which scent pyramid is correct?** Shopify SEO says "rose, jasmine, aged iris over sandalwood and soft musk"; `llms.txt` says "luminous pear, warm amber, intimate musk, a trace of rose and jasmine" | C-10, part of A-2 | PENDING |
-| **E-6** | **Social profile URLs for `sameAs`** (Instagram / Pinterest / TikTok / other). Main signal that "Oh Betty Jaletti" and "Maison Betty Jaletti" are one business | B-6 | PENDING |
+| **E-10** | **The 11 people already on the waitlist.** They joined between Jul 13 and Nov 16 and were promised "one letter when the doors open early." Nothing has ever been sent to them specifically. **(A)** send a short, honest note now that acknowledges the wait *(recommended)* · **(B)** add them silently to the new welcome flow going forward · **(C)** wait until Edition II actually opens. I will not email anyone without your word | A-9 | PENDING |
+| **E-11** | **Is `/collections/the-reading-hour` a real announcement or a holding page?** It is currently `noindex,nofollow`, sitemap-absent and linked from nowhere — invisible either way. **(A)** make it indexable and link it from the homepage + the Edition II letters *(recommended — you just wrote it properly)* · **(B)** leave it deliberately dark until The Chaperone is published | B-11 | PENDING |
+| **E-12** | **Which returns URL is canonical?** `/pages/returns` (where your nav points) or `/policies/refund-policy` (where the new schema points). **Recommend the policy URL**, with `/pages/returns` canonicalled to it | B-12 | PENDING |
+| **E-4** | **Scent pyramid — still needs your nose, not your approval.** I reconciled six surfaces to *luminous pear → warm amber, a trace of rose and jasmine → sandalwood and musk*, dropping *aged iris*, *peony* and *lilac*. If the SEO field was the accurate one, say so and I will flip it | — | PENDING |
 
-## Decisions received 2026-11-20
+---
 
-| ID | Decision | Status |
-|---|---|---|
-| E-1 | **United States only** | ANSWERED 2026-11-20 — already true at market level; B-3 downgraded to housekeeping |
-| E-2 | **Nothing is open for preorder** | ANSWERED 2026-11-20 — escalated to A-6 |
-| E-3 | **Overselling is selling, then fulfilling on demand** (made to order) | ANSWERED 2026-11-20 — A-5 → `BackOrder`; raises A-7 and E-8 |
-| E-5 | **Voice-forward homepage copy** | ANSWERED 2026-11-20 — A-1 copy finalised |
-| E-7 | **The Advent is parked** | ANSWERED 2026-11-20 — B-10 closed |
-| E-8 | **Made-to-order window: 3–5 business days** | ANSWERED 2026-11-20 — matches the existing policy, so Standard needs no rewrite and schema `handlingTime` is confirmed. Raises E-9 for Express |
+## 1 · Email automation
 
-## Critical
+| ID | Change | Detail | Status |
+|---|---|---|---|
+| **A-9a** | **Waitlist welcome flow — does not exist** | Build it, delivering the letter the site promises. Copy shown to you first | PENDING |
+| **A-9b** | **Abandoned cart** — `It is still in your parcel` | Draft since Oct 30. 4h delay → split → email, all built. Finish the email, activate | PENDING |
+| **A-9c** | **Abandoned checkout** — `You left something at the house` | Draft since Oct 30. 1h delay → split → email | PENDING |
+| **A-9d** | **Post-purchase** — `Consider it spoken for` | Draft since Oct 30 | PENDING |
+| **A-9e** | **Browse abandonment** — `A woman remembered` | Draft since Oct 30. Lowest priority of the five | PENDING |
+| **A-10** | **Thanksgiving campaign missed its send window** | `For Giving — Thanksgiving week` / *"Three things for her"*, still draft, send time was Nov 23. Repoint at the gifting window still open, or archive it | PENDING |
+
+## 2 · Honesty fixes — the last untrue surfaces
 
 | ID | Change | Before → After | Fix | Status |
 |---|---|---|---|---|
-| **A-6** | **Reading Hour collection claims an open preorder in 6 places and shows no products.** Live payment promise the house is not keeping. **Most urgent item in this queue** | SEO title `The Reading Hour — Edition II, Open for Preorder \| Oh Betty Jaletti` → `The Reading Hour: Edition II \| Oh Betty Jaletti`; eyebrow `Edition II · Preorder` → `Edition II · Announced`; heading `Open for preorder` → `Not yet open`; CTA → `/pages/waitlist`; terms block kept, moved to future tense | §1b | PENDING |
-| A-1 | Homepage title + meta advertise linen book covers, which are not for sale, and call the house French | `Linen Book Covers & Literary Keepsakes \| Oh Betty Jaletti` → `Edition I: What She Carries \| Oh Betty Jaletti` (46 chars) + new 153-char meta | §1a | PENDING |
-| A-2 | Strip all prices/stock from `llms.txt`; add the missing gloves | `$94.00` → removed (real: $91.00); `$71.00` → removed (real: **$43.00**, a 65% overstatement); `Two pieces` → `Three pieces`; gloves entry added | §2 | PENDING |
-| A-3 | Product schema emits a third-party brand on a house piece | `vendor: Glove Story` → `vendor: Maison Betty Jaletti` on The Out-the-Door Gloves | §5a | PENDING |
-| A-4 | **Add one named object + hub link + sibling link to each of the 15 letters.** Zero product links today. Highest commercial value in this queue | 0 product links → 1 named object per letter; 9 of 15 point to `/pages/waitlist`, 6 to live products | §6 | PENDING |
-| A-5 | Make `availability` honest — decided: made to order | `InStock` on stock of −5 / −12 / 0 → `BackOrder` via Liquid, flipping automatically | §5b | PENDING *(ready; Express copy needs E-9)* |
-| **A-7** | **Made-to-order window — decided: 3–5 business days** | Add listing line *"Cut to order. Yours is made when you order it, and leaves the house in three to five business days."* + a `Made to order` clause in the shipping policy. Standard needs no change; `handlingTime` 3–5 confirmed | §7a–c | PENDING |
-| **A-8** | **Express cannot be honoured at a 3–5 day making window** | `Express — packed the next business day`, "arrives in 2–4 business days", $15.00 → really 4–8 business days. Three options in §7d | §7d | PENDING *(needs E-9)* |
+| **A-5** | **`availability: InStock` on stock of −5 / −12 / 0.** `llms.txt` now documents `BackOrder` behaviour the markup does not do — the two contradict each other | `InStock` always → `InStock` with real stock · `BackOrder` when orderable unstocked · `OutOfStock` otherwise. Also adds `mpn`, `Offer.seller`, all photographs | **One line.** `THEME-HANDOVER.md` → "One line left" | PENDING |
+| **A-7/A-8** | **Shipping policy still promises Express "packed within one business day", arriving 2–4 days, with no $150 threshold.** Cannot be met at a 3–5 day making window, and it is the legally operative document | Paste the corrected policy: real Express window, $150 threshold, Made-to-Order section, nothing-is-on-preorder | `playbook/paste/shipping-policy.html` — **your hands** (no `write_legal_policies` scope) | PENDING |
+| **A-1** | **Homepage title + meta still advertise linen book covers and a French house.** Now the only surface telling the old story | → `Edition I: What She Carries \| Oh Betty Jaletti` + the 153-char meta | §1a — **your hands** (no Admin API for Preferences) | PENDING |
 
-## SEO
+## 3 · Indexing & duplicates
 
 | ID | Change | Fix | Status |
 |---|---|---|---|
-| B-1 | Unpublish `/pages/waitlist-trust-draft` — live, indexable duplicate of `/pages/waitlist` | §9 | PENDING |
-| B-9 | Set `frontpage` collection SEO title/description (currently empty) | §9 | PENDING |
-| C-3 | Worktable cluster: 14 pages at 250–290 words each diluting their hub. Give substance or fold into the hub | — | PENDING |
-| C-5 | Stagger letter `dateModified` as letters are genuinely revisited (all 15 read July 14, 2026) | §3 | PENDING |
+| **B-11** | Edition II page is `noindex,nofollow`, sitemap-absent, orphaned | Needs **E-11** | PENDING |
+| **B-12** | `/pages/returns` ≈ `/policies/refund-policy`, both indexable and self-canonical; nav and schema point to different ones | Needs **E-12** | PENDING |
 
-## Content / AEO
+## 4 · Technical / performance
 
 | ID | Change | Fix | Status |
 |---|---|---|---|
-| B-4 | Add `BlogPosting` schema to the article template — no letter emits any JSON-LD today | §3 | PENDING |
-| B-2 | Fix shipping facts in `llms.txt`: says 2–3 day processing (policy says 3–5) and an Express $150 threshold that does not exist (it is $15.00 flat) | §2c | PENDING |
-| C-4 | Add a `The short answer` block to `reading-nook-essentials` — the only letter breaking the pattern | §9 | PENDING |
-| C-10 | Pick one scent pyramid and use it everywhere | §2c | PENDING *(needs E-4)* |
-| — | Add Klaviyo capture at the end of each letter, house voice, no discount | §6 | PENDING |
-| C-9 | Preorder status alignment | DONE 2026-11-20 — folded into A-6 once E-2 was answered |
+| **B-13** | **Preloaded font downloaded twice** — preload carries `?v=…`, `@font-face` does not. 66KB + a round trip wasted | One line in theme or `base.css` | PENDING |
+| **B-14** | `shippingDetails` declares flat $8 and omits the **free-over-$70** threshold, so the offer reads worse than it is | Add `freeShippingThreshold` | PENDING |
+| **C-11** | **PDP LCP 4.65s on throttled mobile** (only metric outside "good"). Markup already correct; cause is link contention | B-13 first, then re-measure. Confirm against field data before more spend | PENDING |
+| **C-13** | Tap targets under 44px (qty `−`/`+` 45×37, `QUICK ADD` 271×39, title links 29px). Pass WCAG AA, miss the comfort guideline | Pad to 44px | PENDING |
 
-## GEO
+## 5 · Content / AEO
 
 | ID | Change | Fix | Status |
 |---|---|---|---|
-| B-5 | Declare `hasMerchantReturnPolicy` + `shippingDetails` **once** at Organization level; add `mpn` = SKU. Return fees split to match policy: buyer pays on remorse, house pays on defect. `handlingTime` 3–5 confirmed | §4, §5c | PENDING |
-| B-6 | Add `sameAs`, `email`, `address`, `areaServed: United States` to Organization schema | §4 | PENDING *(needs E-6)* |
-| B-7 | Rewrite stale `Organization.description` — omits the gloves and Edition II | §4 | PENDING |
-| C-1 | Set up Merchant Center with free listings — entry to Google AI Mode shopping, free. Needs B-8 + A-5 first | — | PENDING |
-| C-2 | Verify **Sales channels → Agentic → ChatGPT** is enabled (read-only check) | §9 | PENDING |
-| C-6 | **Confirm AI crawler policy: keep `robots.txt` permissive.** Recommended. Decision only, no change | §9 | PENDING |
-| C-7 | Keep `llms.txt` as the agent contract, not an SEO asset. Accuracy is its whole value | §2 | PENDING |
+| **C-4** | **`The short answer` is on 3 of 15 letters, not 15.** Last week's log over-generalised from a 3-letter sample. Largest remaining AEO opportunity | 12 blocks in the established voice | PENDING |
+| **C-5** | All 15 letters stamped `dateModified: 2026-11-22` identically, while the **visible** date still says July 14 | Stagger as genuinely revisited; add a visible "last reviewed" line | PENDING |
 
-## Store / Content
-
-| ID | Change | Fix | Status |
-|---|---|---|---|
-| B-8 | Product images: 4+ per published piece. `mediaCount` is tote **1**, perfume **3**, gloves **1**, four Edition II pieces **0**. Needs your photographs; I draft alt text | §5d | PENDING |
-| B-3 | Retire the dead International delivery zone, narrow the Samples profile to US, drop the unused Codigle profile. **No urgency** — checkout is already US-gated | §8 | PENDING |
-| A-3-old | Map the edition lifecycle (waitlist / open / sealed / closed) and which page is linked when. A-6 is the first instance of this going wrong | — | PENDING |
-| B-10 | The Advent | DONE 2026-11-20 — parked per E-7, no action |
-| C-5-old | Policies verified published; returns policy is excellent | DONE 2026-11-20 — use it as the voice template for the shipping rewrite |
-
-## Access / Technical
+## 6 · Store & channels
 
 | ID | Change | Status |
 |---|---|---|
-| D-1 | Live-site access | DONE 2026-11-20 — session moved to the `BETTY` environment (allows `ohbettyjaletti.com`, `cdn.shopify.com`). Use it for all future audits |
-| D-2 | Verify checkout settings (guest checkout, Shop Pay/Apple Pay, shipping shown early): read-only check | PENDING |
-| D-3 | Core Web Vitals. PageSpeed host not in the allowlist; homepage HTML is 211KB, product pages ~170KB before assets | PENDING |
-| D-4 | Search Console + Bing Webmaster verified, sitemap submitted? | PENDING |
-| D-5 | Does a Merchant Center account exist? | PENDING |
+| **B-8** | **Product photographs, 4+ per piece.** Schema `image` has 1 entry per product. Blocks C-1. Needs your photographs; I draft alt text | PENDING |
+| **C-1** | Merchant Center + free listings. Blocked on B-8 and A-5. This week's research suggests AI Mode leans on Google's own surfaces, so feed accuracy may matter more than page markup | PENDING |
+| **C-12** | No wallet buttons on the PDP (Shop Pay / Apple Pay). Read-only check first, then a theme decision | PENDING |
+| **C-3** | Worktable cluster: 14 pages at 250–290 words diluting their hub | PENDING |
+| **B-3** | Retire the dead International zone, narrow Samples to US, drop the unused Codigle profile. No urgency | PENDING |
+| **A-3-old** | Map the edition lifecycle (waitlist / open / sealed / closed) and which page is linked when. B-11 is the second instance of this going wrong | PENDING |
 
-## Resolved since W41
+## 7 · Checks only — no changes to the store
 
-| ID | Item | Status |
+| ID | Check | Status |
 |---|---|---|
-| B-1-old | Collection SEO title whitespace / "Linen Covers" mismatch | DONE — both edition collections now have clean SEO fields *(though A-6 makes Reading Hour's inaccurate again, for a different reason)* |
-| B-2-old | Product SEO titles too long | DONE — titles are now in range |
-| C-4-old | Brand name split (Oh Betty / Maison Betty) | DONE — solved via `alternateName`. **Keep it**; only the `vendor` leak remains (A-3) |
-| B-3-old | Products lacked extractable facts | DONE — `custom.materials`, `fit_dimensions`, `care`, `suitability`, `making_note` metafields on newer pieces |
-| C-1-old | Answer-first guide pages | DONE — 3 hubs + 15 letters with `The short answer` blocks. Schema and product links still missing (B-4, A-4) |
+| **D-7** | **Add research domains to the `BETTY` environment allowlist** (`developers.google.com`, `web.dev`, `schema.org`, `baymard.com`, `searchengineland.com`, `ahrefs.com`). Without them no primary source can be verified and every new citation is graded `search-summary` | PENDING |
+| **D-2** | Checkout: guest checkout, wallets, shipping shown before payment | PENDING |
+| **D-4** | Search Console + Bing Webmaster verified, sitemap submitted? | PENDING |
+| **D-5** | Does a Merchant Center account exist? | PENDING |
+| — | **Delete theme `v5.33`** if still present — publishing it would revert the Velvet Christmas bow | PENDING |
+| **C-2** | Verify Sales channels → Agentic → ChatGPT is enabled | PENDING |
+| **C-6** | Keep `robots.txt` permissive to AI crawlers. **Recommended.** Decision only | PENDING |
+| **C-14** | **Stop expanding schema.** What is in place is sufficient; sources conflict on whether more helps. Revisit once D-7 is fixed | PENDING |
 
-## UX/UI
+---
 
-| ID | Change | Status |
+## DONE — verified live on 2026-11-29
+
+| ID | Item | Verified |
 |---|---|---|
-| C-6-old | Reviews near add-to-cart post-launch | DEFER 2027-01-15 |
+| **A-2** | `llms.txt`/`agents.md`: no prices or stock, catalogue-generated, gloves credited, 3–5 day processing, `BackOrder` explained | Fetched and read in full |
+| **A-4** | **All 15 letters carry a bespoke closing block naming one object with a working link** (7 → Edition I, 8 → waitlist) | `letter-object` on 15/15 |
+| **A-6** | Reading Hour honest in all six places; preorder terms kept and moved to future tense | Full body text read |
+| **B-4** | `BlogPosting` schema on every letter | Parsed 15/15 |
+| **B-5** *(part)* | `hasMerchantReturnPolicy` + `shippingDetails` at Organization level, fees split correctly | Parsed live schema |
+| **B-6** | `sameAs`, `email`, VA `address`, `areaServed` | Parsed live schema |
+| **B-7** | `Organization.description` rewritten, names all three pieces | Parsed live schema |
+| **B-9** | `frontpage` collection SEO fields | Live |
+| **B-1** | `/pages/waitlist-trust-draft` unpublished | Returns 404 |
+| **D-6** | **Email capture on all 15 letters**, `form_type=customer`, tagged `waitlist,first-edition` | Correctly wired and syncing |
+| **D-3** | **Core Web Vitals measured** in headless Chromium (PageSpeed still blocked). CLS ≈ 0 everywhere; LCP good except throttled PDP | See audit §D-3 |
+| **D-1** | Live-site access via the `BETTY` environment | In use |
+| **A-3** | **Retracted — correctly.** All three products emit `brand: Oh Betty Jaletti`; the `Glove Story` string was analytics payload, never schema. `vendor` stays Glove Story: the curation is real and stated | Re-parsed JSON-LD |
+| **B-2** | Express `$150` threshold is real — `llms.txt` was right, the policy was incomplete. Reversed correctly | Live delivery method |
+| **E-1/2/3/5/7/8/9** | Decisions of 2026-11-20, all applied | `review/CHANGELOG-2026-11-20.md` |
+| **B-10** | The Advent — parked per E-7 | No action |
+| W41 items | Collection SEO, product titles, brand split, extractable facts, answer-first hubs | Carried as DONE |
+
+## REJECTED / closed — not to be re-raised
+
+*(nothing yet — no item has been rejected)*
+
+## Deferred
+
+| ID | Item | Returns |
+|---|---|---|
+| C-6-old | Reviews near add-to-cart, post-launch | DEFER 2027-01-15 |

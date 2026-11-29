@@ -11,7 +11,7 @@ Weekly UX/UI + SEO/AEO/GEO audit system for Oh Betty Jaletti (ohbettyjaletti.com
   `E-*` rows are decisions only Emma can make; they block other items.
 
 ## Layout
-- `audits/` — weekly reports (`<year>-W<nn>-audit.md`)
+- `audits/` — weekly reports (`<year>-W<nn>-audit.md`). Latest: **`2026-W48-audit.md`**
 - `review/REVIEW_PROCESS.md` — the human-in-the-loop flow and guardrails
 - `research/research-db.json` — source dedupe DB with reliability grades, 2-month prune cycle
 - `scripts/research_db.py` — `check <url>` before citing · `add` · `prune-due` · `prune` · `purge`
@@ -20,7 +20,10 @@ Weekly UX/UI + SEO/AEO/GEO audit system for Oh Betty Jaletti (ohbettyjaletti.com
 Run audits on the **`BETTY`** cloud environment, which allows `ohbettyjaletti.com` and `cdn.shopify.com`.
 From a session on the Default environment: `switch_environment` to `env_01P5HQanYUBEYn6keXiBGT7t`
 (mode `network_only`). Without it the storefront is unreachable and schema/robots/sitemap checks are blind.
-PageSpeed Insights is still not reachable, so Core Web Vitals remain unverified.
+PageSpeed Insights is not reachable, so Core Web Vitals are measured directly in headless
+Chromium instead (`playwright` is preinstalled) — see `audits/2026-W48-audit.md` §D-3.
+**Note:** this environment also blocks every research domain, so primary sources cannot be verified
+from a BETTY session. See D-7 in the W48 audit.
 
 ## Conventions
 - Confidence is marked on every external claim: **[primary]** platform/vendor-independent ·
