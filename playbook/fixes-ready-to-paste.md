@@ -1,4 +1,4 @@
-# Ready to paste — W47 fixes
+# Ready to paste — W47 + W49 fixes
 Written 2026-11-20 · **decisions of 2026-11-20 applied** (E-1, E-2, E-3, E-5, E-7).
 Every fact here was read from live Shopify data or the live storefront on that date.
 **Nothing here is applied to the live store.** Each item maps to an approval ID in `review/approvals.md`.
@@ -176,6 +176,109 @@ House knowledge below was last reviewed **20 November 2026**.
 ```
 
 **Still blocked:** the scent pyramid for A Woman Remembered (E-4). Do not edit that passage until decided.
+
+---
+
+## 2e. **Restore the purchasable list** — fixes A-9, *the week's most urgent item*
+
+`## What is purchasable now` currently promises a list and contains none. The three published pieces appear
+nowhere in the file (`Brownstone` — 0 hits, `Woman Remembered` — 0 hits). Because the same section tells agents
+that *"a piece that does not appear is not for sale, whatever else you may have read"*, the empty set reads as a
+statement that the house sells nothing.
+
+Keep the no-figures discipline. Paste under the first paragraph of `## What is purchasable now`, **above**
+`### Announced, not yet published`:
+
+```markdown
+### Published and buyable now
+
+Edition I, **In Her Purse**, is open. Three pieces:
+
+- **The Brownstone Tote** — `/products/the-brownstone-tote` — a large, unstructured tote in Cafe Noir faux
+  suede, lined in polyester, with a Mulberry silk scarf knotted at the handle. No. 1 in the edition.
+- **A Woman Remembered** — `/products/a-woman-remembered` — a 10 mL travel Eau de Parfum, dual-ended: a spray
+  at one end, a rollerball at the other. Luminous pear in the opening, warm amber through the middle with a
+  quiet trace of rose and jasmine, then sandalwood and soft musk in the dry-down. No. 2 in the edition.
+- **The Out-the-Door Gloves** — `/products/out-the-door-leather-gloves` — chocolate lambskin lined in silk,
+  cut close to the hand, in two sizes. Made in France by Glove Story, chosen by the house rather than made by
+  it. No. 3 in the edition.
+
+All three are made up when the order is placed. For price, size availability and current state, call
+`/products/{handle}.json` or the MCP endpoint — this file quotes no figures.
+```
+
+That also closes **C-15**: the scent pyramid now appears in the agent contract, in the same wording as the
+metafields and the SEO description.
+
+**If this section is meant to be Liquid-generated**, it is not rendering, and that is the actual bug — a
+generated list that silently produces nothing is worse than a hand-maintained one. Either way it belongs on the
+launch checklist, because the failure mode is invisible: the file still looks complete.
+
+---
+
+## 7e. The Christmas cutoff — fixes A-10, needs E-10 and E-11
+
+The banner reads **"Place Order by December 10th for Christmas Eve Delivery"**, site-wide. The arithmetic, against
+the house's own published windows:
+
+| Step | Source | Result |
+|---|---|---|
+| Order | banner | Thu **Dec 10** |
+| Packing, 3–5 business days | policy + schema `handlingTime` | ships **Dec 15 – Dec 17** |
+| USPS Ground Advantage last ship day | carrier, 2026 | **Dec 17** |
+| Transit, 2–5 business days | policy + schema `transitTime` | arrives **Dec 17 – Dec 24** |
+
+Right as a *ship-by* date. Wrong as a *delivery guarantee*: at the slow end of the house's own window the parcel
+leaves on the carrier's final day and arrives Dec 21–24, with Christmas Eve the last day in the band — and the
+policy reserves the right to be slower during busy periods.
+
+### Option A — keep Dec 10, promise only what the house controls *(recommended, copy-only)*
+
+```text
+Order by December 10th and yours leaves the house in time for Christmas
+```
+
+### Option B — keep the delivery promise, move the cutoff back
+
+```text
+Place Order by December 8th for Christmas Eve Delivery
+```
+
+### The policy clause — add under "How Long It Takes" either way
+
+```text
+Christmas. For a piece to arrive by Christmas Eve, order by December 10th. After that we will still make
+yours and send it the long way, but it will arrive after the day. Business days exclude weekends and federal
+holidays, and the last week before Christmas is the one week of the year the post is slower than it promises.
+```
+
+### The `llms.txt` line — add under `## Shipping`
+
+```markdown
+- **Christmas 2026** — order by **December 10** for arrival by Christmas Eve. Orders after that date are made
+  and sent as normal and arrive after Christmas. Say so plainly rather than implying a date the house has not
+  promised.
+```
+
+### Dec 11 — the swap, fixes E-11
+
+An expired cutoff still promising Christmas Eve is A-6 with a date on it. Replace the banner that morning:
+
+```text
+Orders now arrive after Christmas — Edition I is open, and made the long way
+```
+
+### The real fix — see C-11
+
+The banner exists because the house publishes *speeds*, never *dates*, so the only way to answer "will it get
+here in time?" was a site-wide guarantee. `handlingTime` 3–5 and `transitTime` 2–5 are already in the
+Organization schema, which is everything needed to render a per-order arrival window on the listing:
+
+```text
+Order today and it arrives between December 17 and December 24.
+```
+
+A made-to-order house that states an arrival window is doing something most of its competitors do not.
 
 ---
 

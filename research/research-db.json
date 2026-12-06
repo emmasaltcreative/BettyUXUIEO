@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_prune_audit": null,
-  "next_prune_audit_due": "2026-12-09",
+  "last_prune_audit": "2026-12-06",
+  "next_prune_audit_due": "2027-02-05",
   "sources": [
     {
       "id": "r001",
@@ -11,33 +11,9 @@
       "category": "UX/UI",
       "reliability": "primary",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-06",
       "status": "active",
       "takeaway": "Checkout and shipping/tax surprises are leading abandonment drivers; audit against heuristics."
-    },
-    {
-      "id": "r002",
-      "url": "https://shopaccino.com/blog/ecommerce-ux-that-converts-the-ultimate-2026-guide",
-      "title": "Ecommerce UX That Converts: 2026 Guide",
-      "publisher": "Shopaccino",
-      "category": "UX/UI",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Reviews near add-to-cart, guest checkout, free-shipping progress."
-    },
-    {
-      "id": "r003",
-      "url": "https://helloretail.com/en/blog/geo-for-ecommerce-guide/",
-      "title": "GEO for ecommerce: How to get your products cited by AI search engines",
-      "publisher": "Hello Retail",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Complete Product schema, crawlable pages, answer-first copy."
     },
     {
       "id": "r004",
@@ -47,21 +23,9 @@
       "category": "AEO/GEO",
       "reliability": "vendor",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-06",
       "status": "active",
       "takeaway": "Brand-owned FAQs, policies, sizing guides are what AI cites."
-    },
-    {
-      "id": "r005",
-      "url": "https://www.sparq.ai/blogs/generative-engine-optimization-shopify",
-      "title": "Generative Engine Optimization for Shopify",
-      "publisher": "Sparq",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Allow AI crawlers (OAI-SearchBot etc.); claims unverified by OpenAI docs."
     },
     {
       "id": "r006",
@@ -146,6 +110,114 @@
       "last_confirmed": "2026-11-20",
       "status": "active",
       "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT."
+    },
+    {
+      "id": "r013",
+      "url": "https://baymard.com/blog/shipping-speed-vs-delivery-date",
+      "title": "Use 'Delivery Date' Not 'Shipping Speed' (41% Don't)",
+      "publisher": "Baymard Institute",
+      "category": "UX/UI",
+      "reliability": "primary",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Showing only a shipping speed forces shoppers to extrapolate arrival; show a calculated delivery date per shipping option, computed from stock/restock plus processing time. 2026 checkout benchmark: 48% of sites still show speed, not date."
+    },
+    {
+      "id": "r014",
+      "url": "https://baymard.com/blog/current-state-of-checkout-ux",
+      "title": "Checkout UX Best Practices 2026",
+      "publisher": "Baymard Institute",
+      "category": "UX/UI",
+      "reliability": "primary",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "2026 checkout benchmark; 48% of sites show delivery speed rather than a delivery date."
+    },
+    {
+      "id": "r015",
+      "url": "https://searchengineland.com/guide/ecommerce-ai",
+      "title": "How ecommerce brands actually get discovered in AI search",
+      "publisher": "Search Engine Land",
+      "category": "AEO/GEO",
+      "reliability": "secondary",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Third-party validation (reviews, press, community mentions) and buying-guide format earn AI citations at higher rates than product description pages."
+    },
+    {
+      "id": "r016",
+      "url": "https://www.yext.com/research/articles/when-ai-shops-for-you-the-retail-battle-for-citations/",
+      "title": "When AI Shops for You: The Retail Battle for Citations",
+      "publisher": "Yext",
+      "category": "GEO",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Retail AI citations track external validation and feed completeness more than on-site copy; measure citation frequency, not rank."
+    },
+    {
+      "id": "r017",
+      "url": "https://www.simplicitydx.com/ai-commerce-visibility-guide",
+      "title": "AI Commerce Visibility: How Brands Get Recommended by AI Shopping Agents in 2026",
+      "publisher": "SimplicityDX",
+      "category": "GEO",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Complete 'golden record' feeds reportedly see 3-4x the visibility of sparse ones; reviews described as the strongest trust signal for AI shopping assistants. Figures unverified."
+    },
+    {
+      "id": "r018",
+      "url": "https://dclcorp.com/blog/shipping/last-days-to-ship/",
+      "title": "Holiday Shipping Cutoff Dates by Carrier and Service",
+      "publisher": "DCL Logistics",
+      "category": "UX/UI",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "2026: USPS Ground Advantage last ship day Dec 17, Priority Dec 18, Priority Express Dec 19. Store cutoff should sit ahead of the carrier date, minus production time and a buffer."
+    },
+    {
+      "id": "r019",
+      "url": "https://www.poptin.com/blog/holiday-shipping-deadline-popups/",
+      "title": "Holiday Shipping Deadline Popups: Ecommerce Playbook for December Sales",
+      "publisher": "Poptin",
+      "category": "UX/UI",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Publish one plain cutoff date in banner, PDP, cart and checkout; avoid the word 'guaranteed' since carriers give estimates; change the message the day after the cutoff passes."
+    },
+    {
+      "id": "r020",
+      "url": "https://www.pixeltree.store/blog/product-detail-page-optimization",
+      "title": "Product Detail Page Optimization: The 2026 D2C Playbook",
+      "publisher": "Pixeltree",
+      "category": "UX/UI",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "6-9 PDP images recommended, covering hero, lifestyle, scale, detail; map variant selection to gallery images. Benchmarks unverified."
+    },
+    {
+      "id": "r021",
+      "url": "https://prolaunch.net/guides/dtc-brand-first-sales",
+      "title": "Getting Your First 100 Orders for a DTC Brand",
+      "publisher": "ProLaunch",
+      "category": "UX/UI",
+      "reliability": "vendor",
+      "first_used": "2026-12-06",
+      "last_confirmed": "2026-12-06",
+      "status": "active",
+      "takeaway": "Pre-review brands should not lean on paid acquisition; first 50-100 customers are the R&D cohort. Reviews are the gating asset for both paid and AI-citation visibility."
     }
   ]
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://shopaccino.com/blog/ecommerce-ux-that-converts-the-ultimate-2026-guide",
+    "title": "Ecommerce UX That Converts: 2026 Guide",
+    "publisher": "Shopaccino",
+    "first_used": "2026-W41",
+    "removed": "2026-12-06",
+    "reason": "Vendor listicle; all three takeaways (reviews near add-to-cart, guest checkout, free-shipping progress) now covered by better-sourced r014/r015/r017/r021, and the free-shipping threshold is already live at $70."
+  },
+  {
+    "url": "https://helloretail.com/en/blog/geo-for-ecommerce-guide/",
+    "title": "GEO for ecommerce: How to get your products cited by AI search engines",
+    "publisher": "Hello Retail",
+    "first_used": "2026-W41",
+    "removed": "2026-12-06",
+    "reason": "Vendor GEO primer; takeaway (complete Product schema, crawlable pages, answer-first copy) fully absorbed into the playbook and superseded by the more specific r009 and r015/r016."
+  },
+  {
+    "url": "https://www.sparq.ai/blogs/generative-engine-optimization-shopify",
+    "title": "Generative Engine Optimization for Shopify",
+    "publisher": "Sparq",
+    "first_used": "2026-W41",
+    "removed": "2026-12-06",
+    "reason": "Single takeaway was 'allow AI crawlers', which C-6 has now settled as standing house policy; the claim was vendor-sourced and unverified against OpenAI's own docs when logged. Spent."
+  }
+]
