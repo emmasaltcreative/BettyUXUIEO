@@ -3,7 +3,7 @@
   check <url>...   exit 1 if any URL already in DB (dedupe before citing)
   add              add a source from args: id url title publisher category reliability takeaway
   prune-due        print whether the 2-month prune audit is due
-  prune            mark stale candidates (last_confirmed > 120d) as 'review'; human/agent then sets 'removed'
+  prune            mark stale candidates (last_confirmed > 75d) as 'review'; human/agent then sets 'removed'
   purge            delete sources with status 'removed' (moves them to research/pruned-log.json)
 """
 import json, sys, datetime as dt, pathlib
@@ -33,7 +33,7 @@ def main(a):
     elif cmd == "prune":
         n = 0
         for s in d["sources"]:
-            if s["status"] == "active" and (today - dt.date.fromisoformat(s["last_confirmed"])).days > 120:
+            if s["status"] == "active" and (today - dt.date.fromisoformat(s["last_confirmed"])).days > 75:
                 s["status"] = "review"; n += 1
         d["last_prune_audit"] = today.isoformat()
         d["next_prune_audit_due"] = (today + dt.timedelta(days=61)).isoformat()

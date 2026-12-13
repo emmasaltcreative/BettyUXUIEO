@@ -506,3 +506,206 @@ reality. **No urgency** — nothing is mis-sold today.
 | Add `The short answer` block to `reading-nook-essentials` | Admin → Blog posts | C-4 |
 | Keep `robots.txt` permissive — decision only, no change | n/a | C-6 |
 | The Advent — **parked**, no action | n/a | B-10 |
+
+---
+---
+
+# Ready to paste — W50 additions (2026-12-13)
+
+Sections 10–13 are new this week. Section 7e is the one that matters most.
+
+---
+
+## 7e. The making window — one number, everywhere — fixes A-9, C-17, C-18
+
+**The decided number is 3–5 business days (E-8). It is already correct in the shipping policy body, the
+Organization schema `handlingTime`, `llms.txt`, and all three `custom.making_note` metafields. It is wrong in the
+theme, in six places.**
+
+Find and replace in the theme. Every one of these is a literal string in a Liquid template or section setting:
+
+| # | Where it renders | Find | Replace with |
+|---|---|---|---|
+| 1 | Product page, shipping line under the buy button | `Packed by hand at the house in 2–3 business days.` | `Packed by hand at the house in 3–5 business days.` |
+| 2 | Product page, availability badge | `In stock — packed in 2–3 business days` | *(see C-17 below — this badge is also duplicated and its "In stock" is wrong; A-5 replaces it entirely)* |
+| 3 | Product page, free-shipping note | `Packed by hand in 2–3 business days.` | `Packed by hand in 3–5 business days.` |
+| 4 | Product page, free-shipping threshold note | `Packed by hand in 2–3 business days, then handed to the carrier` | `Packed by hand in 3–5 business days, then handed to the carrier` |
+| 5 | Cart line item | `ships in 2–3 business days` | `ships in 3–5 business days` |
+| 6 | Cart footer / drawer | `Packed in 2–3 business days.` | `Packed in 3–5 business days.` |
+
+> **Note on #5 and #6.** The cart drawer renders in the footer of *every* page, including the shipping policy page
+> itself — so the policy currently contradicts itself on screen. Fixing the drawer fixes it everywhere at once.
+
+### C-17 · The availability badge renders twice
+
+`In stock — packed in 2–3 business days` appears **twice** on every product page. Once A-5 is wired in, the badge
+text comes from `snippets/obj-product-schema.liquid`'s availability logic and should read:
+
+- real stock → `In stock — packed in 3–5 business days`
+- orderable, unstocked (today, all three pieces) → **`Made to order — leaves the house in 3–5 business days`**
+- otherwise → `Not currently available`
+
+**Delete the second instance.** Two badges saying the same thing is noise even when the thing is true.
+
+### C-18 · `H2` repeats the `H1`
+
+Product pages emit `H1: The Brownstone Tote` then `H2: The Brownstone Tote`. Change the second to something that
+describes its section — `The object`, or `What it is` — or demote it to a `<p>` with the same styling.
+
+---
+
+## 7f. Express — three promises, one of them fictional — fixes A-10, completes B-2
+
+**Needs E-9 confirmed. Everything below assumes option (A), which `llms.txt` already states.**
+
+### The $150 threshold does not exist and is live in two places
+
+The shipping policy says Express is **$15.00 flat**. There is no threshold. Remove it from both:
+
+**1. `llms.txt` / `templates/agents.md.liquid`, line 105:**
+
+> **Find:** `Express $15.00 on orders of $150.00 or more: Express goes first in the queue`
+> **Replace:** `Express $15.00 flat: Express goes first in the queue`
+
+**2. Product page (A Woman Remembered, and anywhere else this string renders):**
+
+> **Find:** `Express, on orders of $150 or more, is packed the next business day.`
+> **Replace:** `Express, $15.00, goes first in the queue — it does not shorten the making.`
+
+### The shipping policy's Express clause
+
+**Find:**
+```
+Express — arrives in 2–4 business days.
+Packed first, within one business day, then 1–3 business days in the post. $15.00.
+```
+
+**Replace:**
+```
+Express — arrives in 4–8 business days.
+Express buys you the front of the queue and the faster carrier, not a faster making. Your
+piece is still made to order, in 3–5 business days, and then spends 1–3 days in the post.
+$15.00.
+```
+
+**And find:** `In-stock orders generally ship within 3–5 business days, excluding weekends and federal holidays. Express orders are packed first, within one business day.`
+
+**Replace:** `Orders generally leave the house within 3–5 business days, excluding weekends and federal holidays. Express orders are made first, but still take 3–5 business days to make.`
+
+> **Why the whole clause and not just the number.** Baymard's 2026 checkout work found that 48% of sites show a
+> delivery *speed* instead of a *date*, and recommends an estimated delivery date per shipping option — noting
+> that carrier calculators assume same-day dispatch unless told otherwise, so made-to-order production has to be
+> added explicitly or the date shows early **[primary]**. Express here needs its arithmetic shown, not a label.
+> The honest version is also the better sentence: *"Express buys you the front of the queue, not a faster making."*
+
+---
+
+## 10. Mobile tap targets — fixes B-12
+
+22 of 53 interactive elements on the mobile product page are under the 44 × 44 px minimum. **These are padding
+fixes. No type size needs to change** — the house's small-caps nav is part of the voice and can stay exactly as it is.
+
+| Control | Measured | Fix |
+|---|---|---|
+| **MENU** | 53 × **22** px | `padding: 12px 10px; margin: -12px -10px;` — grows the hit area without moving anything visually |
+| **CART (0)** | 69 × **20** px | same |
+| `HOME`, `IN HER PURSE`, `Letters`, `The letter` | 19–25 px tall | `padding-block: 11px` on the nav/footer link rule |
+| `QUICK ADD +` | 293 × **39** px | `min-height: 44px` |
+| Quantity `−` / `+` | 45 × **37** px | `min-height: 44px` |
+
+```css
+/* Mobile hit areas. Negative margin keeps the visual layout identical. */
+@media (max-width: 749px) {
+  .site-header__menu-toggle,
+  .site-header__cart-link        { padding: 12px 10px; margin: -12px -10px; }
+  .site-nav a, .site-footer a    { padding-block: 11px; }
+  .product-card__quick-add,
+  .quantity__button              { min-height: 44px; }
+}
+```
+
+*Selector names are from the rendered markup and should be confirmed against the theme before pasting.*
+
+---
+
+## 11. Third-party tracker load — fixes B-11
+
+**Needs E-10.** Measured on one Pixel 7 product-page view: 7 third-party hosts, 709–1,047 KB of JavaScript,
+requests climbing 108 → 236 after load, and 1,197 ms of main-thread blocking on the throttled homepage.
+
+**Start here regardless of which option you pick:** `ct.pinterest.com` fires **37 times on a single pageview**.
+That is not normal tag behaviour. Check for a duplicate Pinterest tag — one from the Pinterest sales channel and a
+second hard-coded in the theme or in GTM. A duplicate tag is also double-counting conversions, so this is a data
+problem as much as a speed one.
+
+| Tracker | Channel behind it? | Note |
+|---|---|---|
+| Pinterest Tag — **37 calls** | Pinterest channel ✓ | Tote isn't even published to Pinterest (B-13) |
+| Meta Pixel | Facebook & Instagram ✓ | Both active products published |
+| Snapchat Pixel | Snapchat Ads ✓ | Loads in a Web Pixels worker — the good path |
+| Lucky Orange | — | **Session recording.** See C-14 |
+| Bloom Analytics | — | Confirm what this is for |
+| GTM | — | What is it firing that the channels don't? |
+| Klaviyo | — | Keep. It is doing the email capture work |
+
+Anything kept should run through **Shopify Customer Events** rather than a theme script tag: app pixels there run
+in web workers and custom pixels in a sandboxed iframe, off the main thread **[directional]**. Apps predating the
+Web Pixels API still inject directly.
+
+**LCP and CLS are good and are not the issue.** This is an INP risk — target 200 ms at p75 — and INP needs field
+data to confirm, which needs traffic. Do not spend heavily here on lab numbers alone.
+
+---
+
+## 12. Channel publishing — fixes B-13
+
+| Piece | Online Store | Shop | Facebook & Instagram | Pinterest | Snapchat |
+|---|---|---|---|---|---|
+| The Brownstone Tote | ✓ | ✓ | ✓ | **add** | ✓ |
+| A Woman Remembered | ✓ | ✓ | ✓ | ✓ | ✓ |
+| The Out-the-Door Gloves | ✓ | ✓ | **add** | **add** | **add** |
+
+Admin → Products → select → Publishing. Then **add this line to the edition launch checklist**, next to A-1 and B-7:
+
+> **Publish to every active sales channel.** The gloves launched Nov 16 and reached none of the three ad channels.
+> This is the third thing an edition launch has forgotten; the checklist is now the fix for all three.
+
+---
+
+## 13. The answer-first block for 12 letters — fixes B-14
+
+**The prose stays.** `verify-limited-edition-genuine` opens *"The word 'limited' is doing a lot of unearned
+work"*, which is better than any answer block and must not be replaced. The ask is a short block **above** the
+existing opening, so the letter answers its own title inside the first ~200 words and then earns the reader.
+
+**Pattern** (as used in the 3 letters that already have it):
+
+```
+<h2>The short answer</h2>
+<p>[One or two sentences that answer the title question outright, with the specific
+   number, duration or distinction in them. No throat-clearing.]</p>
+```
+
+Drafts for all 12, in house voice — these are starting points, not finished Betty:
+
+| Letter | Draft short answer |
+|---|---|
+| `verify-limited-edition-genuine` | A genuine edition declares its size before it closes and marks each piece with its place in the run. If a maker will not tell you the number, or the number keeps moving, the word is decoration. |
+| `evening-reading-habit` | Put the phone in another room and the book where the phone was. The habit is not built on willpower; it is built on what is within arm's reach at ten o'clock. |
+| `are-limited-edition-home-goods-worth-it` | Worth it when the limit is real and the object is used daily. Not worth it when the limit is marketing and the object is displayed. The test is whether you would still want it with the number rubbed off. |
+| `limited-vs-open-edition-vs-one-of-a-kind` | A limited edition has a declared, finite size. An open edition is made as long as people buy it. A one-of-a-kind is a single piece. Only the first two can be numbered, and only the first can run out. |
+| `best-lighting-reading-at-night` | A warm, low light beside the chair rather than above it — around 2700K, bright enough to read by and nothing else. Overhead light is why the room feels like an office at nine at night. |
+| `collecting-numbered-editions-beginners` | Start with one piece you will actually use, from a maker who publishes the edition size. Keep the paperwork. Do not buy a second piece from anyone whose first piece disappointed you. |
+| `reading-corner-small-apartment` | A chair, a light at shoulder height, and a surface wide enough for a cup. A reading corner is three objects and about four square feet; it is not a room. |
+| `reading-side-table-essentials` | Something to put a cup on, something to put the book in, and a light. Anything else on the table is in the way of the first three. |
+| `slow-living-autumn-winter` | Shorter days are an invitation, not a constraint. Move the day's good hour from after dinner to before it, and let the dark do the rest. |
+| `slow-living-evening-routine` | Pick one hour and defend it. The routine is not a sequence of steps; it is the decision that the hour belongs to you before anyone asks for it. |
+| `slow-living-home-small-budget` | Buy slowly rather than cheaply. One good object a season, used daily, beats a room furnished in a weekend — and costs less by the second year. |
+| `slow-living-rituals-under-an-hour` | Tea made properly, twenty pages, and the phone in another room. A ritual is short by design; an hour-long one gets skipped by Thursday. |
+
+**On the evidence.** Whether *product* or *category* pages get cited more by AI is genuinely unresolved —
+Promptwatch puts product pages at ~33% of ChatGPT citations and rising, The HOTH puts them at 6.4% against 46%
+for category pages, both on reasonable samples, both vendor-operated **[directional]**. **Do not spend on the
+strength of either.** What both agree on is that answer-shaped, brand-owned, extractable content is what gets
+pulled — and these letters are already that, minus the answer shape on 12 of them. That is why this is a
+copy-only, zero-risk change and not a strategy bet.

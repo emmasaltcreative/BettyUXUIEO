@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_prune_audit": null,
-  "next_prune_audit_due": "2026-12-09",
+  "last_prune_audit": "2026-12-13",
+  "next_prune_audit_due": "2027-02-12",
   "sources": [
     {
       "id": "r001",
@@ -11,21 +11,9 @@
       "category": "UX/UI",
       "reliability": "primary",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Checkout and shipping/tax surprises are leading abandonment drivers; audit against heuristics."
-    },
-    {
-      "id": "r002",
-      "url": "https://shopaccino.com/blog/ecommerce-ux-that-converts-the-ultimate-2026-guide",
-      "title": "Ecommerce UX That Converts: 2026 Guide",
-      "publisher": "Shopaccino",
-      "category": "UX/UI",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Reviews near add-to-cart, guest checkout, free-shipping progress."
     },
     {
       "id": "r003",
@@ -35,7 +23,7 @@
       "category": "GEO",
       "reliability": "vendor",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Complete Product schema, crawlable pages, answer-first copy."
     },
@@ -47,21 +35,9 @@
       "category": "AEO/GEO",
       "reliability": "vendor",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Brand-owned FAQs, policies, sizing guides are what AI cites."
-    },
-    {
-      "id": "r005",
-      "url": "https://www.sparq.ai/blogs/generative-engine-optimization-shopify",
-      "title": "Generative Engine Optimization for Shopify",
-      "publisher": "Sparq",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Allow AI crawlers (OAI-SearchBot etc.); claims unverified by OpenAI docs."
     },
     {
       "id": "r006",
@@ -71,7 +47,7 @@
       "category": "SEO/GEO",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Merchant listing requires name/image/offers/price; shippingDetails and hasMerchantReturnPolicy are recommended and act as feed verification, not eligibility gates."
     },
@@ -83,7 +59,7 @@
       "category": "AEO/GEO",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "97% of llms.txt files got zero AI-bot requests (May 2026). llms.txt is not a citation lever; keep it only as an agent contract."
     },
@@ -95,7 +71,7 @@
       "category": "AEO/GEO",
       "reliability": "secondary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "10-site test: 2 sites saw AI traffic gains, 8 unchanged. Google states llms.txt has no effect on Search visibility."
     },
@@ -107,7 +83,7 @@
       "category": "GEO",
       "reliability": "vendor",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Answer primary question in first ~200 words; headers as real questions; treat each AI engine as its own visibility environment; track citation rate not CTR."
     },
@@ -119,7 +95,7 @@
       "category": "GEO",
       "reliability": "vendor",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "AI Mode reads the Shopping Graph via Merchant Center with free listings enabled; price/stock/shipping/returns must agree across feed, markup and page."
     },
@@ -131,7 +107,7 @@
       "category": "GEO/agentic",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-13",
       "status": "active",
       "takeaway": "Shopify serves agents.md, /.well-known/ucp, /api/ucp/mcp and an agentic discovery sitemap by default; merchant job is data accuracy behind them."
     },
@@ -144,8 +120,109 @@
       "reliability": "vendor",
       "first_used": "2026-W47",
       "last_confirmed": "2026-11-20",
+      "status": "review",
+      "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT.",
+      "review_reason": "Vendor claim about a moving target (OpenAI stepped back from in-chat checkout, Mar 2026). Re-verify against OpenAI/Shopify primary sources before citing again. The actionable half (verify Sales channels > Agentic > ChatGPT) stands on r011."
+    },
+    {
+      "id": "r013",
+      "url": "https://baymard.com/blog/current-state-of-checkout-ux",
+      "title": "Checkout UX Best Practices 2026",
+      "publisher": "Baymard Institute",
+      "category": "UX/UI",
+      "reliability": "primary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
       "status": "active",
-      "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT."
+      "takeaway": "48% of sites show a delivery speed instead of a date; recommend an estimated delivery date per shipping option. Carrier calculators assume same-day dispatch unless told otherwise, so made-to-order production time must be added or the date shows early."
+    },
+    {
+      "id": "r014",
+      "url": "https://promptwatch.com/blog/ai-seo-impact-on-rankings-statistics",
+      "title": "AI SEO Statistics 2026: 26 Billion Data Points",
+      "publisher": "Promptwatch",
+      "category": "AEO/GEO",
+      "reliability": "secondary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "Product pages reached ~32.8% of ChatGPT citations by Jul 2026 (up from ~18% in Mar) and passed listicles in AI Overviews. Large sample but vendor-operated; contradicted by r015."
+    },
+    {
+      "id": "r015",
+      "url": "https://www.thehoth.com/blog/ecommerce-ai-citation-report/",
+      "title": "Product Page SEO for AI: Which Ecommerce Pages Get Cited",
+      "publisher": "The HOTH",
+      "category": "AEO/GEO",
+      "reliability": "secondary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "Opposite finding to r014: across 5 catalogues product pages were 25% of cited URLs but earned only 6.4% of citations; category pages took 46% of AI Mode citations. CONFLICT WITH r014 \u2014 state both."
+    },
+    {
+      "id": "r016",
+      "url": "https://canlah.ai/blog/best-ai-visibility-tools-ecommerce/",
+      "title": "Best AI Visibility Tools for Ecommerce in 2026",
+      "publisher": "Canlah",
+      "category": "AEO/GEO",
+      "reliability": "vendor",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "12-query test: ChatGPT and Google AI Mode cited ZERO URLs in common; AI Mode leaned on Shopping cards. Every ChatGPT factual miss traced to store setup \u2014 duplicate product pages with differing prices. Direct support for the One-Fact Rule."
+    },
+    {
+      "id": "r017",
+      "url": "https://dev.to/hamzaghaffar/shopify-speed-study-2026-100-stores-in-dach-and-the-uk-knb",
+      "title": "Shopify Speed Study 2026: 100 Stores",
+      "publisher": "Hamza Ghaffar (DEV)",
+      "category": "Technical/UX",
+      "reliability": "secondary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "Across 100 Shopify stores, 92% with <=4s main-thread work had good INP vs 65% above it. Correlation across stores, not causation. Useful as a main-thread budget heuristic."
+    },
+    {
+      "id": "r018",
+      "url": "https://dev.to/webconsultingie/fixing-inp-on-shopify-stores-a-practical-guide-for-theme-developers-212a",
+      "title": "Fixing INP on Shopify stores",
+      "publisher": "Web Consulting (DEV)",
+      "category": "Technical/UX",
+      "reliability": "secondary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "Shopify Customer Events run app pixels in web workers and custom pixels in a sandboxed iframe, off the main thread; apps that predate the Web Pixels API still inject directly. INP target 200ms at p75."
+    },
+    {
+      "id": "r019",
+      "url": "https://taylorsicard.com/the-index/dtc-welcome-offer-tracker-2026",
+      "title": "DTC Welcome Offer Tracker 2026: 152 Popups",
+      "publisher": "Taylor Sicard",
+      "category": "UX/UI",
+      "reliability": "secondary",
+      "first_used": "2026-12-13",
+      "last_confirmed": "2026-12-13",
+      "status": "active",
+      "takeaway": "Of 152 DTC popups, 104 asked for email first, 2 for email+phone, 2 led with phone. Supports a single-field email ask. Observational census, no conversion data."
+    }
+  ],
+  "prune_log": [
+    {
+      "date": "2026-12-13",
+      "cycle": "2026-W50 (first 2-month audit)",
+      "reviewed": 12,
+      "removed": [
+        "r002",
+        "r005"
+      ],
+      "flagged_review": [
+        "r012"
+      ],
+      "reconfirmed": 9,
+      "note": "Mechanical rule (last_confirmed > 120d) flagged 0 because the prune cadence is 61 days: nothing can age past 120 days inside one cycle. Threshold lowered to 75 days in scripts/research_db.py so the rule can actually fire. Editorial review done by hand this cycle."
     }
   ]
 }
