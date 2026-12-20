@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "last_prune_audit": null,
-  "next_prune_audit_due": "2026-12-09",
+  "last_prune_audit": "2026-12-20",
+  "next_prune_audit_due": "2027-02-19",
   "sources": [
     {
       "id": "r001",
@@ -11,33 +11,9 @@
       "category": "UX/UI",
       "reliability": "primary",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "Checkout and shipping/tax surprises are leading abandonment drivers; audit against heuristics."
-    },
-    {
-      "id": "r002",
-      "url": "https://shopaccino.com/blog/ecommerce-ux-that-converts-the-ultimate-2026-guide",
-      "title": "Ecommerce UX That Converts: 2026 Guide",
-      "publisher": "Shopaccino",
-      "category": "UX/UI",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Reviews near add-to-cart, guest checkout, free-shipping progress."
-    },
-    {
-      "id": "r003",
-      "url": "https://helloretail.com/en/blog/geo-for-ecommerce-guide/",
-      "title": "GEO for ecommerce: How to get your products cited by AI search engines",
-      "publisher": "Hello Retail",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Complete Product schema, crawlable pages, answer-first copy."
     },
     {
       "id": "r004",
@@ -47,21 +23,9 @@
       "category": "AEO/GEO",
       "reliability": "vendor",
       "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "Brand-owned FAQs, policies, sizing guides are what AI cites."
-    },
-    {
-      "id": "r005",
-      "url": "https://www.sparq.ai/blogs/generative-engine-optimization-shopify",
-      "title": "Generative Engine Optimization for Shopify",
-      "publisher": "Sparq",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W41",
-      "last_confirmed": "2026-10-09",
-      "status": "active",
-      "takeaway": "Allow AI crawlers (OAI-SearchBot etc.); claims unverified by OpenAI docs."
     },
     {
       "id": "r006",
@@ -71,7 +35,7 @@
       "category": "SEO/GEO",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "Merchant listing requires name/image/offers/price; shippingDetails and hasMerchantReturnPolicy are recommended and act as feed verification, not eligibility gates."
     },
@@ -83,7 +47,7 @@
       "category": "AEO/GEO",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "97% of llms.txt files got zero AI-bot requests (May 2026). llms.txt is not a citation lever; keep it only as an agent contract."
     },
@@ -95,21 +59,9 @@
       "category": "AEO/GEO",
       "reliability": "secondary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "10-site test: 2 sites saw AI traffic gains, 8 unchanged. Google states llms.txt has no effect on Search visibility."
-    },
-    {
-      "id": "r009",
-      "url": "https://www.bigcommerce.com/blog/ecommerce-geo/",
-      "title": "Ecommerce GEO in 2026 (Optimize for AI-Powered Search)",
-      "publisher": "BigCommerce",
-      "category": "GEO",
-      "reliability": "vendor",
-      "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
-      "status": "active",
-      "takeaway": "Answer primary question in first ~200 words; headers as real questions; treat each AI engine as its own visibility environment; track citation rate not CTR."
     },
     {
       "id": "r010",
@@ -119,7 +71,7 @@
       "category": "GEO",
       "reliability": "vendor",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "AI Mode reads the Shopping Graph via Merchant Center with free listings enabled; price/stock/shipping/returns must agree across feed, markup and page."
     },
@@ -131,7 +83,7 @@
       "category": "GEO/agentic",
       "reliability": "primary",
       "first_used": "2026-W47",
-      "last_confirmed": "2026-11-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
       "takeaway": "Shopify serves agents.md, /.well-known/ucp, /api/ucp/mcp and an agentic discovery sitemap by default; merchant job is data accuracy behind them."
     },
@@ -144,8 +96,93 @@
       "reliability": "vendor",
       "first_used": "2026-W47",
       "last_confirmed": "2026-11-20",
+      "status": "review",
+      "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT.",
+      "prune_note": "Describes ChatGPT Instant Checkout via ACP. Verified live 2026-12-20: this store implements UCP 2026-08-25 natively (/.well-known/ucp, MCP endpoint responding). ACP and UCP are different protocols - keeping this source risks steering future agentic work at the wrong one. Decision for Emma: keep as ChatGPT-surface background, or remove."
+    },
+    {
+      "id": "r013",
+      "url": "https://arxiv.org/pdf/2610.15033",
+      "title": "What Drives AI Citations? Content, Retrieval and Model Knowledge in Generative Engine Optimization",
+      "publisher": "arXiv",
+      "category": "GEO",
+      "reliability": "primary-unread",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
       "status": "active",
-      "takeaway": "OpenAI stepped back from in-chat checkout (Mar 2026); Shopify stores reach ChatGPT discovery via Shopify Catalog with no separate feed. Verify Sales channels > Agentic > ChatGPT."
+      "takeaway": "~158k commercial AI answers / ~468k citations: most citation variation arises in RETRIEVAL, before the answer is written. Pages whose titles and paragraphs match the questions people ask are cited more; common on-page GEO practices showed no within-site correlation with citations. NOT READ AT SOURCE - arxiv.org is outside this environment's network allowlist; claims come from a search summary."
+    },
+    {
+      "id": "r014",
+      "url": "https://arxiv.org/pdf/2607.14035",
+      "title": "Optimizing Visibility in Generative Engines: A Critical Survey of Generative Engine Optimization (2023-2026)",
+      "publisher": "arXiv",
+      "category": "GEO",
+      "reliability": "primary-unread",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "Survey of the GEO literature. Reports a study finding body-text-only optimization REDUCES final citation by ~6% - editing copy alone does not move citations. NOT READ AT SOURCE (arxiv.org blocked); search summary only."
+    },
+    {
+      "id": "r015",
+      "url": "https://arxiv.org/pdf/2605.25517",
+      "title": "What Gets Cited: Competitive GEO in AI Answer Engines (SIGIR 2026)",
+      "publisher": "arXiv",
+      "category": "GEO",
+      "reliability": "primary-unread",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "Matched-pair tests in a simulated RAG setup. Argues that without controlled head-to-head tests practitioners misidentify citation drivers and miss the gatekeeping factors that decide whether a source is retrievable at all. NOT READ AT SOURCE (arxiv.org blocked); search summary only."
+    },
+    {
+      "id": "r016",
+      "url": "https://baymard.com/blog/dtc-benchmark",
+      "title": "Direct-to-Consumer UX Benchmark: 5 Common DTC Pitfalls",
+      "publisher": "Baymard Institute",
+      "category": "UX",
+      "reliability": "primary",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "DTC shoppers scroll the WHOLE homepage to work out what the brand sells, unlike on large retail sites - so homepage depth is read, not skipped. Baymard also recommends surfacing a large share of product types on the homepage. Article is older; treat the percentages as directional."
+    },
+    {
+      "id": "r017",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "title": "Understanding SC 2.5.8 Target Size (Minimum)",
+      "publisher": "W3C WAI",
+      "category": "UX-accessibility",
+      "reliability": "primary",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "WCAG 2.2 AA requires pointer targets of at least 24x24 CSS px, OR equivalent 24px spacing where size cannot be met. Inline targets inside sentences are exempt. 44x44 is 2.5.5 Target Size (Enhanced), level AAA. Published as W3C Recommendation 5 Oct 2023."
+    },
+    {
+      "id": "r018",
+      "url": "https://easyappsecom.com/guides/sticky-add-to-cart-best-practices",
+      "title": "Sticky Add to Cart for Shopify: Best Practices",
+      "publisher": "EasyApps",
+      "category": "UX-CRO",
+      "reliability": "vendor",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "Claims 8-15% mobile conversion lift from a sticky add-to-cart bar, attributed to Rebuy/ConvertCart data. Useful for the pattern (bar appears once the main CTA scrolls out of view; carries name, price, button; must not cover variant selectors). Treat the lift figure as directional - vendor-sourced, no primary citation."
+    },
+    {
+      "id": "r019",
+      "url": "https://repeatgrowth.com/articles/ecommerce-conversion-rate-optimization",
+      "title": "Add to Cart Button: What 6 A/B Tests Show",
+      "publisher": "Repeat Growth",
+      "category": "UX-CRO",
+      "reliability": "vendor",
+      "first_used": "2026-12-20",
+      "last_confirmed": "2026-12-20",
+      "status": "active",
+      "takeaway": "Honest counterweight to sticky-ATC hype: one test lifted mobile conversion 7.0%, another moved it 0.6%. A Panduro test raised add-to-cart CLICKS 9.78% while conversion rose only 1.68% - clicks are not orders. Measure both."
     }
   ]
 }

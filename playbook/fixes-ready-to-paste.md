@@ -506,3 +506,123 @@ reality. **No urgency** — nothing is mis-sold today.
 | Add `The short answer` block to `reading-nook-essentials` | Admin → Blog posts | C-4 |
 | Keep `robots.txt` permissive — decision only, no change | n/a | C-6 |
 | The Advent — **parked**, no action | n/a | B-10 |
+
+---
+---
+
+# Ready to paste — W51 additions
+Added 2026-12-20. Everything above this line is the W47 set and still stands.
+
+## 10. `The short answer` for the six letters that defer it — fixes C-12
+
+**The pattern**, taken from the three letters that already do it right: the block sits directly under the
+h1 and the date, before the first narrative heading. 40–60 words. It **leads with the specific fact**,
+not with the framing. It may be wry. It never hedges. The prose below it is untouched.
+
+Three drafts follow, one per cluster, so you can approve the *pattern* rather than six blocks of copy at
+once. The remaining three are listed after, with the fact each should lead on — I write them once you
+tell me the pattern is right.
+
+### 10a. `best-lighting-reading-at-night` — the sharpest case
+
+Insert as the first `h2` + paragraph, above *"The two masters: your eyes and your evening"*:
+
+```html
+<h2>The short answer</h2>
+<p>One lamp, 400 to 450 lumens, at 2700K, placed behind and beside your shoulder rather than
+facing the page. Bright at the book, dim in the room — that is the whole of it. Past fifty, take
+more light without argument. Anything above 4000K belongs in an office, and should stay there.</p>
+```
+
+*Why this one first: someone asking "how bright should a reading lamp be" currently meets a paragraph
+about two masters with opposite demands. The numbers are already in the letter, three headings down, and
+they are good numbers. This only moves them to the top.*
+
+### 10b. `evening-reading-habit`
+
+Insert above *"Why the phone wins by default"*:
+
+```html
+<h2>The short answer</h2>
+<p>Move the phone charger to another room, permanently, and leave the book lying open on the table
+beside your chair. That is the habit. Not willpower — real estate. The phone wins your evenings
+because it is nearer and costs nothing to start, so make the book the nearer thing and let it
+win by accident.</p>
+```
+
+### 10c. `slow-living-evening-routine`
+
+Insert directly under the h1, above the existing opening paragraph:
+
+```html
+<h2>The short answer</h2>
+<p>End the workday on purpose — shut the laptop, change your clothes, write one line about tomorrow —
+and the evening will start behaving. The ceremony is the whole trick; the commute used to perform it
+for free. Everything after that is just an evening used deliberately rather than survived.</p>
+```
+
+### 10d. The remaining three, on approval of the pattern
+
+| Letter | The fact it should lead on |
+|---|---|
+| `slow-living-autumn-winter` | Move the rituals earlier rather than doing fewer of them — early dark is a scheduling problem, not a reason to hibernate |
+| `verify-limited-edition-genuine` | A genuine edition states its size **before** it closes, in writing, and will tell you the number if you ask. If the size appears only after it sells out, it was never limited |
+| `slow-living-rituals-under-an-hour` | Twelve rituals, none longer than five minutes; an hour is enough because slowness is about attention, not duration |
+
+---
+
+## 11. Header tap targets — fixes D-8
+
+Measured on a Pixel 7: `Menu` is **53 × 22 px** and `Cart (0)` is **69 × 20 px**. WCAG 2.2 SC 2.5.8 (AA)
+asks for **24 × 24 CSS px**. The fix is vertical padding on the tap area — **transparent, so nothing in
+the design moves.** Add to the theme stylesheet, or to the header section's `{% stylesheet %}`:
+
+```css
+/* WCAG 2.2 SC 2.5.8 — 24x24 CSS px minimum on header controls.
+   Padding only: no visual change, no layout change. */
+.site-header a,
+.site-header button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 6px;
+}
+
+/* Breadcrumb links measure ~19px high. Same treatment. */
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 3px;
+}
+```
+
+Verify after: the tallest header control should report ≥24px in dev tools, and the header's own height
+should be unchanged. If the header does grow, reduce `padding-block` and add
+`margin-block: -3px` to absorb it.
+
+*Not included:* the quantity steppers at 45 × 37 px. Those **pass** AA. Raising them to 44 × 44 would
+meet SC 2.5.5 (AAA) and is a nice-to-have, not a conformance matter.
+
+---
+
+## 12. Quick wins — W51, no copy needed
+
+| Fix | Where | ID |
+|---|---|---|
+| Delete the `seo.hidden` metafield on `the-reading-hour` so Edition II can be indexed | Admin → Collections → metafields | C-11 *(needs E-11)* |
+| Delete unpublished themes `OBJ v5.34` and `OBJ v5.35` once `v5.36` is confirmed good | Online Store → Themes | — |
+| Remove `custom.preorder: true`, the `preorder` tag, and *"Charged today"* from The Chaperone's SEO description **before** it is ever published | Admin → Products (draft) | C-13 |
+| Fix The Complete First Edition: handle/tags say `first-edition`, SEO says Edition II, and $128 against $273 of components | Admin → Products (draft) | C-13 |
+| Either unarchive The Scented Letter or remove it from the shipping policy and retire the `Samples — posted free` profile | Admin → Products / Policies / Shipping | C-14 |
+| Rename the gloves hero from `SunlitLeatherAccessoriesonStone.png` and write it a real alt | Admin → Products → media | C-15 |
+
+### Gloves alt text — C-15
+
+Current: *"The Out-the-Door Gloves"*. Thin beside the tote's and the perfume's, which are excellent.
+Proposed, matching their register:
+
+> Chocolate lambskin gloves lined in silk, resting on pale stone in low sun, with three fine lines of
+> stitching down the back of the hand and a plain edge finishing just past the wrist.
+
+Suggested filename: `obj-out-the-door-gloves-chocolate.png`

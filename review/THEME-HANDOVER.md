@@ -1,4 +1,23 @@
-# Theme handover — staged in `OBJ v5.35 · SEO-AEO-GEO corrections`
+# Theme handover — ⚠ CORRECTED 2026-12-20
+
+> **Read this first. The instruction below used to say "edit `OBJ v5.35` and publish it." Do not.**
+> Verified in Admin on 2026-12-20: live theme is **`OBJ v5.36 · Hero spacing` (MAIN)**. `v5.35` and
+> `v5.34` are both UNPUBLISHED and now *behind* live, because v5.35's contents already reached live —
+> the Organization schema, `BlogPosting`, the Reading Hour corrections and the corrected `agents.md`
+> are all confirmed live today. **Publishing v5.35 now would revert the hero spacing work**, the same
+> trap the stale v5.33 fork set in November.
+>
+> **The one line left to wire (below) must be edited in `OBJ v5.36`, the live theme, or in a fresh
+> fork of v5.36 — never in v5.35.** Once v5.36 is confirmed good, delete `v5.34` and `v5.35`.
+>
+> **The logic in that snippet also no longer does what it was written to do** — every variant now has
+> inventory tracking **off**, and the snippet treats untracked stock as `InStock` by design. Wiring it
+> as-is leaves `availability: InStock` exactly where it is. See W51 audit §2.2 for the three options;
+> **decide A-5 before wiring, not after.**
+
+---
+
+## Original handover, written 2026-11-23 — staged in `OBJ v5.35 · SEO-AEO-GEO corrections`
 Written 2026-11-23 · theme id `gid://shopify/OnlineStoreTheme/189964484661`
 
 **Forked from `OBJ v5.34 · Velvet Christmas bow`**, which was live at the time, so publishing it keeps
@@ -6,13 +25,11 @@ your bow work. Nothing is live until you publish it.
 
 ---
 
-## ⚠ Delete this one first
+## ✅ Done — `v5.33` was deleted
 
-**`OBJ v5.33 · SEO/AEO/GEO corrections`** — my earlier attempt, forked from **v5.32**.
-**Publishing it would revert the Velvet Christmas bow.** I cannot delete a theme (the mutation is
-blocked), so please delete it in Online Store → Themes so it can't be published by mistake.
-
-It also contains a stray `snippets/obj-write-test.liquid` I used to test write access. It dies with the theme.
+**`OBJ v5.33 · SEO/AEO/GEO corrections`** is gone from Admin as of the 2026-12-20 check. Thank you.
+Two unpublished forks remain, `v5.34` and `v5.35`, and both are now behind live. Delete them too once
+`v5.36` is confirmed good.
 
 ---
 
@@ -40,7 +57,8 @@ Created two shop metafields the Organization snippet reads:
 `availability: InStock` regardless of stock. The corrected logic is already staged as
 `snippets/obj-product-schema.liquid`; it just needs calling.
 
-**In Online Store → Themes → `OBJ v5.35` → Edit code → `sections/main-product.liquid`**, find the
+**In Online Store → Themes → `OBJ v5.36` (the live theme) → Edit code → `sections/main-product.liquid`**
+— ⚠ *corrected 2026-12-20: this said `v5.35`, which is now behind live* — find the
 first `<script type="application/ld+json">` block near the bottom — the one starting
 `"@context": "https://schema.org/"` and `"@type": "Product"` — and replace that whole block
 (down to and including its `</script>`) with this single line:
@@ -59,6 +77,11 @@ one-line edit you can see. The hard part (the logic) is done and staged.
 What it changes once wired:
 - `InStock` only with real stock · `BackOrder` when orderable but unstocked · `OutOfStock` otherwise
   (replacing `Discontinued`, which means retired). Untracked inventory reads as `InStock`, not backorder.
+  **⚠ 2026-12-20: that last clause is now the whole problem.** All three live variants have
+  `inventoryItem.tracked: false`, so this logic returns `InStock` for every one of them and nothing
+  changes. `llms.txt` meanwhile already tells agents a published piece may read `BackOrder`. Settle
+  A-5 (W51 §2.2) first; option B — drive availability from `custom.making_note` / `custom.preorder`
+  rather than stock — needs a small change to this snippet before it is wired.
 - Every photograph listed, not just the first
 - `mpn` = SKU, and `Offer.seller` = the house
 
