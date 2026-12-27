@@ -3,7 +3,8 @@
   check <url>...   exit 1 if any URL already in DB (dedupe before citing)
   add              add a source from args: id url title publisher category reliability takeaway
   prune-due        print whether the 2-month prune audit is due
-  prune            mark stale candidates (last_confirmed > 120d) as 'review'; human/agent then sets 'removed'
+  prune            mark sources not re-confirmed this cycle (>61d) as 'review'; the agent then judges each
+                   against current practice and sets 'removed' with a removal_reason
   purge            delete sources with status 'removed' (moves them to research/pruned-log.json)
 """
 import json, sys, datetime as dt, pathlib
@@ -33,7 +34,7 @@ def main(a):
     elif cmd == "prune":
         n = 0
         for s in d["sources"]:
-            if s["status"] == "active" and (today - dt.date.fromisoformat(s["last_confirmed"])).days > 120:
+            if s["status"] == "active" and (today - dt.date.fromisoformat(s["last_confirmed"])).days > 61:
                 s["status"] = "review"; n += 1
         d["last_prune_audit"] = today.isoformat()
         d["next_prune_audit_due"] = (today + dt.timedelta(days=61)).isoformat()
@@ -43,7 +44,9 @@ def main(a):
         d["sources"] = [s for s in d["sources"] if s["status"] != "removed"]
         lp = P / "pruned-log.json"
         log = json.loads(lp.read_text()) if lp.exists() else []
-        log += [{"url": s["url"], "removed": today.isoformat()} for s in gone]
+        log += [{"id": s["id"], "url": s["url"], "title": s.get("title"),
+                 "publisher": s.get("publisher"), "removed": today.isoformat(),
+                 "reason": s.get("removal_reason", "(no reason recorded)")} for s in gone]
         lp.write_text(json.dumps(log, indent=2) + "\n"); save(d); print(f"purged {len(gone)}")
     else: print(__doc__)
 main(sys.argv[1:])

@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://shopaccino.com/blog/ecommerce-ux-that-converts-the-ultimate-2026-guide",
+    "removed": "2026-12-27",
+    "id": "r002",
+    "title": "Ecommerce UX That Converts: 2026 Guide",
+    "publisher": "Shopaccino",
+    "reason": "Superseded by r001 (Baymard, primary). All three claims duplicated at higher grade; reviews-near-ATC already DEFER 2027-01-15, free-shipping progress settled at $70."
+  },
+  {
+    "url": "https://helloretail.com/en/blog/geo-for-ecommerce-guide/",
+    "removed": "2026-12-27",
+    "id": "r003",
+    "title": "GEO for ecommerce: How to get your products cited by AI search engines",
+    "publisher": "Hello Retail",
+    "reason": "Premise (complete Product schema drives AI citation) now contradicted by r018 and undercut by r007/r008. Remaining advice generic and duplicated by r004/r009."
+  },
+  {
+    "url": "https://www.sparq.ai/blogs/generative-engine-optimization-shopify",
+    "removed": "2026-12-27",
+    "id": "r005",
+    "title": "Generative Engine Optimization for Shopify",
+    "publisher": "Sparq",
+    "reason": "Spent. Its one actionable claim (allow AI crawlers) is a settled house decision, verified live 2026-12-27: robots.txt carries no AI-crawler directives."
+  }
+]
